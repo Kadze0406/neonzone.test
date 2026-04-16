@@ -1,0 +1,689 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Arial", sans-serif;
+}
+
+body {
+  background: #0a0a12;
+  color: #fff;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 100px 0;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+h2 {
+  font-size: 2.2rem;
+  margin-bottom: 60px;
+  text-align: center;
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+  position: relative;
+}
+
+h2::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00ffff, transparent);
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 25px 0;
+  background: rgba(10, 10, 18, 0.95);
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.8rem;
+  color: #00ffff;
+  text-decoration: none;
+  font-weight: 300;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  color: #ff00ff;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 40px;
+}
+
+.nav-menu a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+  position: relative;
+  padding: 5px 0;
+}
+
+.nav-menu a:hover {
+  color: #00ffff;
+}
+
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #00ffff;
+  transition: width 0.3s;
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(
+      45deg,
+      transparent 65%,
+      rgba(255, 0, 255, 0.03) 65%,
+      rgba(255, 0, 255, 0.03) 70%,
+      transparent 70%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 65%,
+      rgba(0, 255, 255, 0.03) 65%,
+      rgba(0, 255, 255, 0.03) 70%,
+      transparent 70%
+    );
+  background-size: 100px 100px;
+  opacity: 0.3;
+  z-index: -1;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+  margin-bottom: 30px;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.hero-subtitle {
+  font-size: 1.4rem;
+  color: #aaa;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+  display: block;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto 50px;
+  color: #888;
+  line-height: 1.8;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 45px;
+  background: transparent;
+  color: #00ffff;
+  text-decoration: none;
+  letter-spacing: 2px;
+  border: 1px solid #00ffff;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 255, 0.1),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:hover {
+  background: rgba(0, 255, 255, 0.05);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+.computers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+  margin-top: 50px;
+}
+
+.computer-card {
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(0, 255, 255, 0.1);
+  transition: all 0.4s;
+  position: relative;
+}
+
+.computer-card:hover {
+  border-color: #00ffff;
+  transform: translateY(-5px);
+  background: rgba(0, 255, 255, 0.03);
+}
+
+.specs-list {
+  list-style: none;
+  margin: 30px 0;
+}
+
+.specs-list li {
+  padding: 12px 0;
+  color: #aaa;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+}
+
+.specs-list li::before {
+  content: "▶";
+  color: #ff00ff;
+  margin-right: 15px;
+  font-size: 0.8rem;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.price-card {
+  padding: 40px 30px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 0, 255, 0.1);
+  transition: all 0.3s;
+}
+
+.price-card.featured {
+  border-color: #00ffff;
+  transform: scale(1.05);
+}
+
+.price {
+  font-size: 3rem;
+  color: #00ffff;
+  margin: 30px 0;
+  font-weight: 300;
+}
+
+.price span {
+  font-size: 1rem;
+  color: #888;
+}
+
+.price-features {
+  list-style: none;
+  margin: 30px 0;
+}
+
+.price-features li {
+  padding: 12px 0;
+  color: #ccc;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.booking-form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 50px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(0, 255, 255, 0.1);
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 50px;
+  margin-top: 50px;
+}
+
+.contact-info {
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(0, 255, 255, 0.1);
+}
+
+.contact-item {
+  margin: 25px 0;
+  display: flex;
+  align-items: center;
+}
+
+.contact-icon {
+  width: 45px;
+  height: 45px;
+  background: rgba(0, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  color: #00ffff;
+  font-size: 1.2rem;
+}
+
+footer {
+  padding: 60px 0 30px;
+  text-align: center;
+  color: #666;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  border-top: 1px solid rgba(0, 255, 255, 0.1);
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 40px 0;
+}
+
+.social-links a {
+  color: #888;
+  font-size: 1.3rem;
+  transition: all 0.3s;
+}
+
+.social-links a:hover {
+  color: #00ffff;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 992px) {
+  .nav-menu {
+    display: none;
+  }
+
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+
+  section {
+    padding: 80px 0;
+  }
+
+  .price-card.featured {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  .computers-grid,
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-form {
+    padding: 30px 20px;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.pulse-animation {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.form-group {
+  margin-bottom: 35px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid #00ffff;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: all 0.3s;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+  letter-spacing: 0.5px;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #ff00ff;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 25px rgba(255, 0, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.form-control:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #00ffaa;
+}
+
+select.form-control {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2300ffff' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+  padding-right: 45px;
+  appearance: none;
+}
+
+.form-control option {
+  background: #0a0a12;
+  color: #ffffff;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+.form-control:valid {
+  border-color: #00ffaa;
+  background: rgba(0, 255, 170, 0.1);
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 12px;
+  color: #00ffff;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.form-group label i {
+  margin-right: 10px;
+  color: #ff00ff;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.btn-auth {
+  padding: 10px 20px;
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid #00ffff;
+  color: #00ffff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-auth:hover {
+  background: rgba(0, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+}
+
+.btn-auth-primary {
+  background: rgba(255, 0, 255, 0.1);
+  border-color: #ff00ff;
+  color: #ff00ff;
+}
+
+.btn-auth-primary:hover {
+  background: rgba(255, 0, 255, 0.2);
+  box-shadow: 0 5px 15px rgba(255, 0, 255, 0.3);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: rgba(15, 15, 25, 0.95);
+  border: 2px solid #00ffff;
+  border-radius: 10px;
+  padding: 30px;           
+  width: 90%;
+  max-width: 400px;        
+  box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+  position: relative;
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 24px;
+  color: #ff00ff;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close-modal:hover {
+  color: #00ffff;
+}
+
+.modal h2 {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.auth-form {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-form .form-group {
+  margin-bottom: 0;
+}
+
+.switch-auth {
+  text-align: center;
+  margin-top: 20px;
+  color: #aaa;
+}
+
+.switch-auth a {
+  color: #00ffff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.switch-auth a:hover {
+  text-decoration: underline;
+}
+
+.computers-booking-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+.computer-booking-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid #00ffff;
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+.computer-booking-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+#registerModal .modal-content {
+  max-width: 350px;        
+  padding: 20px;            
+}
+
+#registerModal .form-group {
+  margin-bottom: 15px;      
+}
+
+#registerModal h2 {
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+/* Гарантированно маленький шрифт для согласия */
+#registerModal .checkbox-group .checkbox-label {
+    font-size: 11px !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    gap: 8px;
+}
+
+#registerModal .consent-hint {
+    font-size: 10px !important;
+}
+
+/* Личный кабинет */
+.reservation-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.status-active {
+    background: rgba(0, 255, 0, 0.2);
+    color: #00ff00;
+    border: 1px solid #00ff00;
+}
+
+.status-completed {
+    background: rgba(100, 100, 100, 0.2);
+    color: #cccccc;
+    border: 1px solid #aaaaaa;
+}
+
+.status-cancelled {
+    background: rgba(255, 0, 0, 0.2);
+    color: #ff6666;
+    border: 1px solid #ff0000;
+}
+
+.status-pending {
+    background: rgba(255, 255, 0, 0.2);
+    color: #ffff66;
+    border: 1px solid #ffff00;
+}
